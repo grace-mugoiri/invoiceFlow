@@ -8,5 +8,7 @@ class Organization(db.Model):
     name = db.Column(db.String(255), nullable=False, unique=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
+    users = db.relationship("User", backref="organization", lazy=True)
+
     def __repr__(self):
         return f"<Organization {self.name}>"

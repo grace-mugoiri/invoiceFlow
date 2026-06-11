@@ -10,7 +10,8 @@ def create_app():
     migrate.init_app(app, db)
     jwt.init_app(app)
 
-    from app.models import organizations
+    from app.models import organization
+    from app.models import user
     
     @app.route("/")
     def home():

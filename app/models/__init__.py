@@ -1,1 +1,2 @@
-from .organizations import Organization
+from .organization import Organization
+from .user import User
