@@ -17,7 +17,7 @@ ADDR_INFO = {
         'prefix_hint': 'starts with 1',
         'bip': 'the original 2009 format',
         'color': 'yellow',
-        'blurb': "Pay-to-Public-Key-Hash. Your public key gets SHA-256'd then RIPEMD-160'd into a 20-byte hash, glued to a version byte, checksummed, and Base58Check-encoded. No SegWit discount, no Taproot privacy — just the OG script.",
+        'blurb': "Pay-to-Public-Key-Hash. Your public key gets SHA-256'd then RIPEMD-160'd into a 20-byte hash, glued to a version byte, checksummed, and Base58Check-encoded. No SegWit discount, no Taproot privacy, just the OG script.",
     },
     'p2sh': {
         'name': 'Nested SegWit',
@@ -40,7 +40,7 @@ ADDR_INFO = {
     'p2tr': {
         'name': 'Taproot',
         'code': 'P2TR',
-        'tagline': "Wearing a trench coat. Could be one key, could be a committee — you can't tell from outside.",
+        'tagline': "Wearing a trench coat. Could be one key, could be a committee, you can't tell from outside.",
         'prefix_hint': 'starts with bc1p',
         'bip': 'BIP340 / BIP341 / BIP342',
         'color': 'purple',
@@ -205,13 +205,13 @@ VERDICTS = {
         'title': 'The Trusting Optimist',
         'emoji': '🏦',
         'summary': "You'd rather let an exchange hold your keys than deal with seed phrases yourself.",
-        'explain': "This is a custodial setup — the exchange controls the private keys, not you. Convenient, but it means you're trusting them not to freeze withdrawals, get hacked, or go under. The saying \"not your keys, not your coins\" exists because of exactly this tradeoff.",
+        'explain': "This is a custodial setup, the exchange controls the private keys, not you. Convenient, but it means you're trusting them not to freeze withdrawals, get hacked, or go under. The saying \"not your keys, not your coins\" exists because of exactly this tradeoff.",
     },
     'hot_self': {
         'title': 'The Hot Wallet Gambler',
         'emoji': '🔥',
         'summary': "You want your keys in your own hands, ready to spend at a moment's notice.",
-        'explain': "A software wallet on your phone or laptop, single-sig, keys online (\"hot\"). Great for spending money — the private key lives on an internet-connected device, which is exactly what makes it convenient and exactly what makes it a bigger attack surface than cold storage.",
+        'explain': "A software wallet on your phone or laptop, single-sig, keys online (\"hot\"). Great for spending money, the private key lives on an internet-connected device, which is exactly what makes it convenient and exactly what makes it a bigger attack surface than cold storage.",
     },
     'cold_single': {
         'title': 'The Quiet Hodler',
@@ -222,7 +222,7 @@ VERDICTS = {
     'vault': {
         'title': 'The Vault Architect',
         'emoji': '🏛️',
-        'summary': "One key isn't enough for you — you want a quorum.",
+        'summary': "One key isn't enough for you, you want a quorum.",
         'explain': "Multisig cold storage: funds require, say, 2-of-3 signatures from separate keys, often on separate hardware devices in separate locations. No single point of failure — losing one key, or one device getting compromised, isn't game over. More setup complexity, meaningfully more resilience.",
     },
 }
