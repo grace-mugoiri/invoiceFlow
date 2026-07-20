@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-card">
+    <span class="hero-emoji">🕹️</span>
+    <h1>Bitcoin addresses & wallets,<br>learned by playing.</h1>
+    <p class="lede">Two quick games. Real cryptography running underneath the memes — every address here is a genuine,
+        validly-derived Bitcoin address.</p>
+</div>
+
+<div class="game-grid">
+    <a class="game-card" href="{{ url_for('address_play') }}">
+        <span class="big-emoji">🎰</span>
+        <span class="tag">game 1 · guess it</span>
+        <h3>Address Type Roulette</h3>
+        <p>A real address shows up. You guess what kind it is. Prefixes stop being random letters and start being clues.
+        </p>
+    </a>
+    <a class="game-card" href="{{ url_for('wallet_play') }}">
+        <span class="big-emoji">🧭</span>
+        <span class="tag">game 2 · find out</span>
+        <h3>What Wallet Are You?</h3>
+        <p>Four questions about how paranoid — sorry, <em>careful</em> — you are. Get matched to a real wallet setup.
+        </p>
+    </a>
+</div>
+
+<div class="card tight" style="margin-top:24px;">
+    <p style="margin:0; color:#D9CDEE; font-size:14px;">Covers: <strong style="color:var(--paper)">P2PKH, P2SH, P2WPKH,
+            P2TR</strong> address types, and <strong style="color:var(--paper)">hot vs. cold, custodial vs.
+            self-custody, single-sig vs. multisig</strong> wallet setups.</p>
+</div>
+
+{% endblock %}

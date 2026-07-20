@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="progress-dots">
+    {% for i in range(total) %}
+    <span class="dot {% if i < step %}done{% elif i == step %}now{% endif %}"></span>
+    {% endfor %}
+</div>
+
+<h2>🧭 {{ question.q }}</h2>
+
+<form method="POST" action="{{ url_for('wallet_answer') }}">
+    {% for value, label, _ in question.options %}
+    <button class="quiz-option" name="choice" value="{{ value }}" type="submit">{{ label }}</button>
+    {% endfor %}
+</form>
+
+<p class="lede" style="font-size:13px; margin-top:8px;">question {{ step + 1 }} of {{ total }}</p>
+
+{% endblock %}
