@@ -1,0 +1,66 @@
+.hero {
+  padding-block: 4rem 3rem;
+}
+.hero h1 {
+  margin: 1rem 0 0.3rem;
+}
+.tagline {
+  font-family: var(--font-mono);
+  color: var(--confirm);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+.description {
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+.currently {
+  margin-top: 1.4rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.currently p {
+  margin: 0.3em 0 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.section {
+  padding-block: 2rem;
+}
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+.sectionHead h2 {
+  margin: 0;
+}
+.seeAll {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.featuredLink {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  background: var(--surface);
+}
+.featuredLink:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.featuredLink h3 {
+  margin: 0 0 0.4em;
+}
+.featuredLink p {
+  margin: 0;
+  color: var(--text-muted);
+}

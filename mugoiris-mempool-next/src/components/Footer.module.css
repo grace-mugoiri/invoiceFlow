@@ -1,0 +1,21 @@
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 5rem;
+  padding-block: 2rem;
+}
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.links {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}

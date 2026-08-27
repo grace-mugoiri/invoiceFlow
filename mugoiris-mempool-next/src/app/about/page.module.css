@@ -1,0 +1,16 @@
+.page {
+  padding-block: 3rem 5rem;
+  max-width: 680px;
+}
+.prose p {
+  color: var(--text-muted);
+}
+.contact {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.contact p {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,20 @@
+.post {
+  padding-block: 3rem 5rem;
+}
+.back {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+}
+.dot {
+  margin: 0 0.4em;
+}
+.tags {
+  margin: 1rem 0 2rem;
+}

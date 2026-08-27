@@ -1,0 +1,39 @@
+.postCard {
+  padding-block: 1.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.postCard:first-child {
+  padding-top: 0;
+}
+.postLink {
+  color: inherit;
+  display: block;
+}
+.postLink:hover {
+  text-decoration: none;
+}
+.postLink:hover h3 {
+  color: var(--accent);
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5em;
+}
+.dot {
+  margin: 0 0.4em;
+}
+.title {
+  margin: 0 0 0.4em;
+  font-size: 1.25rem;
+  transition: color 0.15s ease;
+}
+.description {
+  color: var(--text-muted);
+  margin: 0 0 0.6em;
+  font-size: 0.95rem;
+}
+.tags {
+  margin-top: 0.4em;
+}

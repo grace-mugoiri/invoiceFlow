@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mugoiri's Mempool — preview</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e11'/%3E%3Crect x='7' y='14' width='5' height='5' rx='1' fill='%23f2a900'/%3E%3Crect x='14' y='14' width='5' height='5' rx='1' fill='%23f2a900'/%3E%3Crect x='21' y='14' width='5' height='5' rx='1' fill='%231e242b'/%3E%3C/svg%3E" />
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+        :root {
+            --bg: #0b0e11;
+            --surface: #12161b;
+            --border: #1e242b;
+            --text: #e8ecef;
+            --text-muted: #8b96a3;
+            --accent: #f2a900;
+            --confirm: #3ecf8e;
+            --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+            --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+            --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+            --radius: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: var(--text);
+            margin: 0;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        a {
+            color: var(--confirm);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .container-wide {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.2em 0.7em;
+            margin: 0 0.4em 0.4em 0;
+        }
+
+        /* Nav */
+        .nav {
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(11, 14, 17, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-block: 1.1rem;
+        }
+
+        .brand {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-mark {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.6rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-bottom: 3px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        nav a.active {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Confirm strip */
+        .confirm-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .confirm-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .blocks {
+            display: inline-flex;
+            gap: 3px;
+        }
+
+        .block {
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            padding-block: 4rem 3rem;
+        }
+
+        .hero h1 {
+            margin: 1rem 0 0.3rem;
+        }
+
+        .tagline {
+            font-family: var(--font-mono);
+            color: var(--confirm);
+            font-size: 0.95rem;
+            margin: 0 0 1rem;
+        }
+
+        .description {
+            color: var(--text-muted);
+            max-width: 52ch;
+            margin: 0;
+        }
+
+        .currently {
+            margin-top: 1.2rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            background: var(--surface);
+        }
+
+        .currently p {
+            margin: 0.3em 0 0;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .credential {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 1.4rem;
+            padding: 0.55rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+        }
+
+        .credential-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .credential-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .credential-detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .credential .blocks .block:nth-child(-n+3) {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .credential .blocks .block:nth-child(n+4) {
+            background: transparent;
+            border-color: var(--border);
+        }
+
+        /* Sections */
+        .section {
+            padding-block: 2rem;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .see-all {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .post-card {
+            padding-block: 1.8rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .post-card:first-child {
+            padding-top: 0;
+        }
+
+        .post-link {
+            color: inherit;
+            display: block;
+        }
+
+        .post-link:hover {
+            text-decoration: none;
+        }
+
+        .post-link:hover h3 {
+            color: var(--accent);
+        }
+
+        .meta {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin: 0 0 0.5em;
+        }
+
+        .meta .dot {
+            margin: 0 0.4em;
+        }
+
+        .post-card h3 {
+            margin: 0 0 0.4em;
+            font-size: 1.25rem;
+            transition: color 0.15s ease;
+        }
+
+        .post-card .description {
+            font-size: 0.95rem;
+            margin: 0 0 0.6em;
+        }
+
+        .featured-link {
+            display: block;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem 1.5rem;
+            background: var(--surface);
+        }
+
+        .featured-link:hover {
+            border-color: var(--accent);
+            text-decoration: none;
+        }
+
+        .featured-link h3 {
+            margin: 0 0 0.4em;
+        }
+
+        .featured-link p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            margin-top: 5rem;
+            padding-block: 2rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .links {
+            list-style: none;
+            display: flex;
+            gap: 1.2rem;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+        }
+
+        .note {
+            max-width: 1080px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.5rem;
+        }
+
+        .note-box {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 0.8rem 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="container-wide nav-inner">
+            <a href="#" class="brand"><span class="brand-mark">⛁</span> Mugoiri's Mempool</a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#" class="active">Blog</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-wide">
+        <section class="hero">
+            <div class="confirm-strip">
+                <span class="confirm-label">Status</span>
+                <span class="blocks">
+                    <span class="block"></span><span class="block"></span><span class="block"></span>
+                    <span class="block"></span><span class="block"></span><span class="block"></span>
+                </span>
+            </div>
+            <h1>Grace Mugoiri</h1>
+            <p class="tagline">Where transactions — and ideas — wait to confirm.</p>
+            <p class="description">Bitcoin &amp; Lightning developer. Writing about protocol internals, dev notes, and
+                building in the African Bitcoin ecosystem.</p>
+
+            <div class="credential">
+                <span class="blocks">
+                    <span class="block"></span><span class="block"></span><span class="block"></span>
+                    <span class="block"></span><span class="block"></span><span class="block"></span>
+                </span>
+                <div class="credential-text">
+                    <span class="credential-label">Btrust Builders</span>
+                    <span class="credential-detail">Ranked #4 of the top 6 developers in cohort</span>
+                </div>
+            </div>
+
+            <div class="currently">
+                <span class="eyebrow">Currently</span>
+                <p>Now digging into Lightning channel internals.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>Latest writing</h2>
+                <a href="#" class="see-all">All posts →</a>
+            </div>
+
+            <article class="post-card">
+                <a href="#" class="post-link">
+                    <p class="meta"><span>Jul 5, 2026</span><span class="dot">·</span><span>5 min read</span></p>
+                    <h3>Can Someone Explain CPFP Transaction?</h3>
+                    <p class="description">A plain-English walkthrough of Child Pays For Parent, using a
+                        pizza-and-dessert analogy — plus how to see it in bitcoin-cli.</p>
+                    <div><span class="tag">#bitcoin-cli</span><span class="tag">#cpfp</span><span
+                            class="tag">#btrust</span><span class="tag">#mempool</span></div>
+                </a>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>Featured project</h2>
+                <a href="#" class="see-all">All projects →</a>
+            </div>
+            <a href="#" class="featured-link">
+                <h3>Lightning Fee Visualizer</h3>
+                <p>A small tool that visualizes channel fees and routing paths across the Lightning Network in real
+                    time.</p>
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container-wide footer-inner">
+            <p class="eyebrow">© 2026 Grace Mugoiri · built with Astro + TypeScript</p>
+            <ul class="links">
+                <li><a href="#">GitHub</a></li>
+                <li><a href="#">X</a></li>
+                <li><a href="#">Medium archive</a></li>
+                <li><a href="#">RSS</a></li>
+                <li><a href="#">Gallery</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <div class="note">
+        <p class="note-box">Static preview — mirrors src/pages/index.astro from the project you downloaded. Content
+            shown here is placeholder text from the starter files.</p>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+.page {
+  padding-block: 3rem 5rem;
+}
+.intro {
+  color: var(--text-muted);
+  max-width: 55ch;
+}
+.list {
+  margin-top: 2rem;
+}
+.empty {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}

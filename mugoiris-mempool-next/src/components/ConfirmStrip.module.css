@@ -1,0 +1,27 @@
+.confirmStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.confirmLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.blocks {
+  display: inline-flex;
+  gap: 3px;
+}
+.block {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+.blockConfirmed {
+  background: var(--accent);
+  border-color: var(--accent);
+}

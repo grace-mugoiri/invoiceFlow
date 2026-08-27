@@ -1,0 +1,65 @@
+.projectCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  background: var(--surface);
+  transition: border-color 0.15s ease;
+}
+.projectCard:hover {
+  border-color: var(--accent);
+}
+.projectLink {
+  color: inherit;
+  display: block;
+}
+.projectLink:hover {
+  text-decoration: none;
+}
+.projectLink:hover h3 {
+  color: var(--accent);
+}
+.status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 0 0.6em;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--text-muted);
+}
+.dotShipped {
+  background: var(--confirm);
+}
+.dotInProgress {
+  background: var(--accent);
+}
+.title {
+  margin: 0 0 0.4em;
+  font-size: 1.1rem;
+  transition: color 0.15s ease;
+}
+.summary {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin: 0 0 0.6em;
+}
+.stack {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+.externalLinks {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
