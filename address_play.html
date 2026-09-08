@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🎰 What kind of address is this?</h2>
+<p class="lede">Freshly generated, real, valid, just derived a few milliseconds ago.</p>
+
+<div class="address-display">{{ address }}</div>
+
+<form method="POST" action="{{ url_for('addr_guess') }}">
+    <div class="guess-grid">
+        <button class="guess-btn c-yellow" name="guess" value="p2pkh">Legacy
+            <span class="code">P2PKH · starts with 1</span>
+        </button>
+        <button class="guess-btn c-blue" name="guess" value="p2sh">Nested SegWit
+            <span class="code">P2SH · starts with 3</span>
+        </button>
+        <button class="guess-btn c-pink" name="guess" value="p2wpkh">Native SegWit
+            <span class="code">P2WPKH · starts with bc1q</span>
+        </button>
+        <button class="guess-btn c-purple" name="guess" value="p2tr">Taproot
+            <span class="code">P2TR · starts with bc1p</span>
+        </button>
+    </div>
+</form>
+
+<p class="lede" style="margin-top:20px; font-size:13.5px;">psst, the prefix is actually the whole trick. Look closely.
+</p>
+
+{% endblock %}

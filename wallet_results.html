@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card verdict-card">
+    <span class="emoji">{{ verdict.emoji }}</span>
+    <div class="title">{{ verdict.title }}</div>
+    <p class="summary">{{ verdict.summary }}</p>
+    <p style="color:#D9CDEE; max-width:52ch; margin:0 auto;">{{ verdict.explain }}</p>
+</div>
+
+<div class="btn-row center">
+    <form method="POST" action="{{ url_for('wallet_retake') }}"><button class="btn blue" type="submit">retake the
+            quiz</button></form>
+    <a class="btn ghost" href="{{ url_for('address_play') }}">try the address game →</a>
+</div>
+
+<div class="card tight" style="margin-top:24px;">
+    <h3 style="margin-bottom:10px;">the three axes, for real</h3>
+    <p style="font-size:13.5px; color:#D9CDEE; margin-bottom:8px;"><strong style="color:var(--paper)">Custodial vs.
+            self-custody</strong>, does a third party (exchange) hold your keys, or do you?</p>
+    <p style="font-size:13.5px; color:#D9CDEE; margin-bottom:8px;"><strong style="color:var(--paper)">Hot vs.
+            cold</strong> — are the keys ever on an internet-connected device, or generated and stored fully offline?
+    </p>
+    <p style="font-size:13.5px; color:#D9CDEE; margin-bottom:0;"><strong style="color:var(--paper)">Single-sig vs.
+            multisig</strong> -> does spending need one key, or a quorum of several independent keys?</p>
+</div>
+
+{% endblock %}

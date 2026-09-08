@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if correct %}
+<div class="verdict correct">
+    <span class="emoji">🎉</span>
+    <span class="txt"><strong>Nailed it.</strong> That's {{ info.name }} ({{ info.code }}).</span>
+</div>
+{% else %}
+<div class="verdict wrong">
+    <span class="emoji">💥</span>
+    <span class="txt"><strong>Nope — that one was {{ info.name }} ({{ info.code }}).</strong> Happens to everyone
+        once.</span>
+</div>
+{% endif %}
+
+<div class="card">
+    <span class="type-badge c-{{ info.color }}">{{ info.code }} · {{ info.prefix_hint }}</span>
+    <p class="tagline">"{{ info.tagline }}"</p>
+    <div class="address-display" style="font-size:15px;">{{ address }}</div>
+    <p style="color:#D9CDEE;">{{ info.blurb }}</p>
+    <p style="font-size:12.5px; color:var(--yellow); font-family:var(--font-mono);">defined in {{ info.bip }}</p>
+
+    <div class="detail-table">
+        {% for k, v in detail.items() %}
+        <div class="detail-row"><span class="k">{{ k }}</span><span class="v">{{ v }}</span></div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card tight">
+    <h3 style="margin-bottom:4px;">🔁 what if you reused this address?</h3>
+    <p style="font-size:13.5px; color:#D9CDEE; margin-bottom:8px;">Every real Bitcoin transaction that ever touches an
+        address is permanently visible on-chain. Reusing one links all of them together. Try it:</p>
+    <form method="POST" action="{{ url_for('addr_reuse') }}" class="reuse-btn-row">
+        <button class="btn ghost" type="submit">send another payment to this same address</button>
+    </form>
+    {% if reuse_count > 0 %}
+    {% set pct = [reuse_count * 20, 100] | min %}
+    <div class="meter-wrap">
+        <div class="meter-track">
+            <div class="meter-fill" style="width:{{ pct }}%;"></div>
+        </div>
+        <p class="meter-caption">
+            {% if reuse_count == 1 %}👀 one link on the chain. Not a big deal — yet.
+            {% elif reuse_count == 2 %}🔍 anyone watching now knows these payments are related.
+            {% elif reuse_count == 3 %}📊 your balance, timing, and habits are basically a spreadsheet now.
+            {% elif reuse_count == 4 %}🧵 a chain-analysis firm is having a great day because of you.
+            {% else %}🚨 congratulations, you are now extremely doxxable. this is why wallets generate a new address
+            every time.
+            {% endif %}
+        </p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="btn-row center">
+    <form method="POST" action="{{ url_for('addr_next') }}"><button class="btn pink" type="submit">next round →</button>
+    </form>
+    <a class="btn ghost" href="{{ url_for('home') }}">back to arcade</a>
+</div>
+
+{% endblock %}
